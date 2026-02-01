@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGGHSEC — Bogura Govt. Girls' High School Environment Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Outfit', sans-serif; background:#0f172a; color:#e2e8f0; overflow-x:hidden; }
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+
+/* HEADER - MINIMAL DARK */
+header {
+  background:rgba(15,23,42,0.95); padding:15px 20px; position:fixed; width:100%; z-index:1000;
+  border-bottom:1px solid rgba(52,211,153,0.2); backdrop-filter:blur(10px);
+}
+header .nav-container { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+header h1 { font-size:20px; font-weight:800; }
+header nav ul { display:flex; gap:15px; flex-wrap:wrap; }
+header nav a { font-size:13px; color:#cbd5e1; transition:all 0.3s; position:relative; }
+header nav a::after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background:#34d399; transition:width 0.3s; }
+header nav a:hover::after { width:100%; }
+
+/* HERO - FIXED */
+.hero {
+  margin-top:60px; height:100vh; min-height:500px; 
+  background:linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f4c2f 100%);
+  display:flex; align-items:center; justify-content:center; text-align:center; 
+  position:relative; overflow:hidden;
+}
+
+.hero::before {
+  content:''; position:absolute; width:600px; height:600px; 
+  background:radial-gradient(circle, rgba(52,211,153,0.3) 0%, transparent 70%);
+  top:-200px; right:-200px; border-radius:50%;
+}
+
+.hero::after {
+  content:''; position:absolute; width:400px; height:400px; 
+  background:radial-gradient(circle, rgba(16,184,122,0.2) 0%, transparent 70%);
+  bottom:-150px; left:-150px; border-radius:50%;
+}
+
+.hero-content { 
+  position:relative; z-index:2; max-width:900px; padding:40px 20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+
+.hero h2 { 
+  font-size:clamp(32px, 8vw, 72px); margin-bottom:20px; 
+  line-height:1.2; font-weight:800;
+}
+ZQ                   
+.hero h2 span { 
+  background:linear-gradient(135deg, #34d399, #10b981); 
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.hero p { 
+  font-size:clamp(16px, 4vw, 20px); color:#cbd5e1; 
+  margin-bottom:40px; font-weight:300; max-width:600px;
+}
+
+.btn-group { 
+  display:flex; flex-direction:column; gap:15px; 
+  align-items:center; width:100%;
+}
+
+.btn { 
+  padding:14px 40px; border:2px solid #34d399; background:transparent; 
+  color:#34d399; border-radius:8px; font-weight:700; cursor:pointer; 
+  transition:all 0.3s; width:100%; max-width:300px; font-size:16px;
+}
+
+.btn:active { transform:scale(0.98); }
+
+.btn-primary { background:#34d399; color:#0f172a; }
+
+.btn-primary:hover { background:#10b981; border-color:#10b981; }
+
+.btn:hover { background:#34d399; color:#0f172a; }
+
+/* SECTION LAYOUTS */
+section { padding:clamp(40px, 8vw, 100px) clamp(20px, 5vw, 60px); }
+.section-header { text-align:center; margin-bottom:clamp(40px, 8vw, 80px); }
+.section-header h2 { font-size:clamp(32px, 6vw, 48px); margin-bottom:15px; }
+.section-header .accent { background:linear-gradient(135deg, #34d399, #10b981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.section-header p { font-size:clamp(14px, 3vw, 18px); color:#94a3b8; max-width:600px; margin:0 auto; }
+
+/* ALTERNATING BG */
+section:nth-child(even) { background:#1e293b; }
+
+/* STATS - GRID LAYOUT */
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:clamp(20px, 4vw, 40px); margin-top:60px; }
+.stat-card { 
+  background:rgba(52,211,153,0.1); border:1px solid #34d399; 
+  border-radius:12px; padding:clamp(25px, 5vw, 40px); text-align:center; 
+  transition:all 0.3s ease;
+}
+.stat-card:hover { 
+  background:rgba(52,211,153,0.2); transform:translateY(-10px);
+}
+.stat-card .number { 
+  font-size:clamp(36px, 8vw, 56px); font-weight:800; 
+  color:#34d399; margin-bottom:10px;
+}
+.stat-card .label { font-size:clamp(13px, 2vw, 16px); color:#cbd5e1; }
+
+/* PROJECTS - CARD GRID */
+#projects { background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+.projects-grid { 
+  display:grid; 
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); 
+  gap:clamp(20px, 3vw, 30px); 
+  margin-top:60px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+}
+.project-card {
+  background:#1e293b; border-left:4px solid #34d399; border-radius:8px; 
+  padding:clamp(25px, 5vw, 40px); transition:all 0.3s;
+  min-height:280px;
+}
+.project-card:hover { 
+  transform:translateX(10px); box-shadow:0 10px 40px rgba(52,211,153,0.2);
+}
+.project-card .icon { font-size:clamp(32px, 6vw, 48px); color:#34d399; margin-bottom:20px; }
+.project-card h3 { font-size:clamp(18px, 3vw, 22px); margin-bottom:15px; }
+.project-card p { color:#94a3b8; line-height:1.8; }
+
+/* GALLERY - MASONRY */
+#gallery { background:#0f172a; }
+.gallery-grid { 
+  display:grid; 
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); 
+  gap:clamp(15px, 3vw, 25px); 
+  margin-top:60px;
+}
+.gallery-item { 
+  position:relative; overflow:hidden; border-radius:12px; 
+  height:clamp(250px, 50vw, 300px); cursor:pointer;
+  background:#1e293b;
+}
+.gallery-item img { 
+  width:100%; height:100%; object-fit:cover; 
+  transition:transform 0.5s ease;
+}
+.gallery-item:hover img { transform:scale(1.1); }
+
+.gallery-overlay { 
+  position:absolute; top:0; left:0; right:0; bottom:0; 
+  background:rgba(15,23,42,0.85); display:flex; align-items:center; 
+  justify-content:center; opacity:0; transition:opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay { opacity:1; }
+
+.gallery-overlay p { 
+  font-size:clamp(14px, 3vw, 18px); font-weight:700; color:#34d399;
+}
+
+/* TEAM - CIRCULAR CARDS */
+#team { background:#1e293b; }
+.team-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:clamp(30px, 5vw, 50px); margin-top:60px; }
+.team-member { text-align:center; }
+.team-member img { width:clamp(120px, 25vw, 180px); height:clamp(120px, 25vw, 180px); border-radius:50%; object-fit:cover; border:4px solid #34d399; margin-bottom:20px; transition:all 0.3s; }
+.team-member:hover img { transform:scale(1.1) rotate(5deg); }
+.team-member h3 { font-size:clamp(16px, 3vw, 20px); margin-bottom:8px; }
+.team-member p { color:#94a3b8; }
+
+/* TIMELINE/EVENTS */
+#events { background:#0f172a; }
+.events-list { max-width:100%; padding:0 20px; margin:60px auto 0; }
+.event-item { padding:clamp(15px, 3vw, 25px) 0 clamp(15px, 3vw, 25px) 30px; position:relative; margin-bottom:30px; }
+.event-item::before { content:''; position:absolute; left:-9px; top:30px; width:15px; height:15px; background:#34d399; border-radius:50%; }
+.event-item strong { color:#34d399; font-size:16px; }
+.event-item p { color:#cbd5e1; margin-top:5px; }
+
+/* FORM - MINIMAL */
+#join { background:#1e293b; }
+.form-container { max-width:100%; padding:0 20px; margin:60px auto 0; }
+.form-container input, .form-container textarea { 
+  width:100%; padding:clamp(12px, 3vw, 15px); margin-bottom:20px; background:#0f172a; border:1px solid #34d399; border-radius:6px; color:#e2e8f0; font-family:'Outfit', sans-serif; font-size:16px;
+}
+.form-container input:focus, .form-container textarea:focus { outline:none; border-color:#10b981; box-shadow:0 0 0 2px rgba(52,211,153,0.2); }
+.form-container button { width:100%; padding:16px; background:#34d399; color:#0f172a; border:none; border-radius:6px; font-weight:700; cursor:pointer; transition:all 0.3s; }
+.form-container button:hover { background:#10b981; }
+
+/* CONTACT - CARDS */
+#contact { background:#0f172a; }
+.contact-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:clamp(20px, 3vw, 30px); margin-top:60px; }
+.contact-card { background:#1e293b; border-radius:8px; padding:clamp(20px, 4vw, 30px); text-align:center; }
+.contact-card i { font-size:clamp(24px, 4vw, 32px); color:#34d399; margin-bottom:15px; display:block; }
+.contact-card p { color:#cbd5e1; }
+
+/* FOOTER */
+footer { background:#0a0f1c; text-align:center; padding:30px 0; border-top:1px solid #34d399; color:#94a3b8; }
+
+/* WIDGETS */
+#live-time, .counter-badge, #weather-widget { 
+  position:fixed; background:#0f172a; border:2px solid #34d399; 
+  color:#34d399; padding:12px 15px; border-radius:8px; 
+  font-weight:700; font-size:12px; z-index:999;
+  box-shadow:0 4px 15px rgba(52,211,153,0.2);
+}
+#live-time { bottom:15px; right:15px; }
+.counter-badge { top:75px; left:15px; }
+#weather-widget { top:75px; right:15px; }
+
+/* LANGUAGE SWITCHER */
+.language-switcher {
+  position:fixed; top:15px; right:80px; z-index:1001;
+  display:flex; gap:8px;
+}
+
+.lang-btn {
+  padding:8px 12px; background:#34d399; color:#0f172a; border:none;
+  border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;
+  transition:all 0.3s;
+}
+
+.lang-btn.active {
+  background:#10b981; transform:scale(1.1);
+}
+
+.lang-btn:hover { background:#10b981; }
+
+/* NEW PAGES NAVIGATION */
+.page-link {
+  width:50px; height:50px; background:#34d399; color:#0f172a; border-radius:50%; 
+  display:flex; align-items:center; justify-content:center; font-weight:700; transition:all 0.3s;
+  position:relative;
+}
+
+.page-link::after {
+  content:''; position:absolute; width:100%; height:100%; top:0; left:0;
+  background:radial-gradient(circle, rgba(16,184,122,0.2) 0%, transparent 70%);
+  border-radius:50%; z-index:-1;
+}
+
+.page-link:hover {
+  background:#10b981; transform:scale(1.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px) {
+  header { padding:12px 15px; }
+  header nav ul { gap:12px; }
+  section { padding:60px 30px; }
+}
+
+@media(max-width:768px) {
+  header h1 { font-size:18px; }
+  header nav ul { gap:10px; }
+  header nav a { font-size:12px; padding:4px 8px; }
+  .hero { min-height:400px; }
+  .hero::before, .hero::after { display:none; }
+  .btn-group { flex-direction:column; }
+  .stats-grid { grid-template-columns:repeat(2, 1fr); }
+  .projects-grid { grid-template-columns:1fr; }
+  .gallery-grid { grid-template-columns:repeat(2, 1fr); }
+  .team-grid { grid-template-columns:repeat(2, 1fr); }
+  .contact-cards { grid-template-columns:1fr; }
+  .language-switcher { top:65px; right:15px; gap:5px; }
+  .lang-btn { padding:6px 10px; font-size:11px; }
+}
+
+@media(max-width:480px) {
+  header { padding:10px 12px; }
+  header .nav-container { flex-wrap:wrap; }
+  header h1 { font-size:16px; }
+  header nav { width:100%; margin-top:10px; }
+  header nav ul { gap:8px; font-size:11px; justify-content:space-around; }
+  
+  .hero { margin-top:50px; min-height:350px; }
+  .hero-content { padding:20px 15px; }
+  .hero h2 { font-size:28px; }
+  .hero p { font-size:14px; }
+  
+  section { padding:40px 15px; }
+  .section-header { margin-bottom:40px; }
+  .section-header h2 { font-size:28px; margin-bottom:12px; }
+  .section-header p { font-size:13px; }
+  
+  .stats-grid { grid-template-columns:1fr; gap:15px; }
+  .stat-card { padding:20px; }
+  .stat-card .number { font-size:36px; }
+  
+  .projects-grid { gap:15px; }
+  .project-card { padding:20px; }
+  .project-card .icon { font-size:32px; }
+  .project-card h3 { font-size:16px; }
+  
+  .gallery-grid { grid-template-columns:1fr; gap:12px; }
+  .gallery-item { height:200px; }
+  
+  .team-grid { grid-template-columns:1fr; gap:30px; }
+  .team-member img { width:120px; height:120px; }
+  
+  .events-list { padding:0 15px; }
+  .event-item { padding:15px 0 15px 20px; }
+  .event-item::before { left:-8px; }
+  
+  .form-container { padding:0 15px; }
+  .contact-cards { gap:15px; }
+  
+  #live-time { bottom:10px; right:10px; font-size:11px; padding:10px 12px; }
+  .counter-badge { top:65px; left:10px; font-size:11px; padding:10px 12px; }
+  #weather-widget { top:65px; right:10px; font-size:11px; padding:10px 12px; }
+}
+
+@media(max-width:360px) {
+  .hero h2 { font-size:24px; }
+  .section-header h2 { font-size:24px; }
+  .stat-card .number { font-size:28px; }
+  header nav a { font-size:10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="language-switcher">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="bn">বাং</button>
+</div>
+
+<!-- WIDGETS -->
+<div id="live-time"><i class="fas fa-clock"></i> <span id="time-display">00:00:00</span></div>
+<div class="counter-badge"><i class="fas fa-users"></i> <span id="member-count">47</span> Members</div>
+<div id="weather-widget"><i class="fas fa-cloud-sun"></i> <span id="weather-temp">Loading...</span></div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-container">
+    <h1><i class="fas fa-leaf"></i> BGGHSEC</h1>
+    <nav>
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#stats" data-i18n="nav.impact">Impact</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#team" data-i18n="nav.team">Team</a></li>
+        <li><a href="#events" data-i18n="nav.events">Events</a></li>
+        <li><a href="#join" data-i18n="nav.join">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h2 data-i18n="hero.title">Welcome to <span>BGGHSEC</span></h2>
+    <p data-i18n="hero.subtitle">Uniting students to protect the environment and build a sustainable future</p>
+    <div class="btn-group">
+      <a href="#join" class="btn btn-primary" data-i18n="hero.btnJoin" style="text-decoration:none; display:inline-block;">Join Our Mission</a>
+      <button class="btn" data-i18n="hero.btnLearn">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="section-header">
+    <h2><span data-i18n="stats.title">Our</span> <span class="accent" data-i18n="stats.impact">Impact</span></h2>
+    <p data-i18n="stats.subtitle">Making a real difference in our community</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="number" data-target="364">0</div>
+      <div class="label" data-i18n="stats.members">Active Members</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" data-target="8">0</div>
+      <div class="label">Awareness Sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" data-target="1">0</div>
+      <div class="label">Assignment Competition</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" data-target="2025">0</div>
+      <div class="label">Founded</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <h2><span data-i18n="projects.title">Our</span> <span class="accent" data-i18n="projects.main">Projects</span></h2>
+    <p data-i18n="projects.subtitle">Initiatives driving environmental change</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="icon"><i class="fas fa-brain"></i></div>
+      <h3>Awareness Sessions</h3>
+      <p>Presented 8 comprehensive sessions covering COVID-19, Amazon wildfires, flood trauma, the zombie virus, PM2.5 air pollution, and microplastics. Sessions held at 10:30-11:30 AM and 3:30-4:30 PM for both shifts.</p>
+    </div>
+    <div class="project-card">
+      <div class="icon"><i class="fas fa-heart"></i></div>
+      <h3>Empathy Game - Iceland</h3>
+      <p>Organized "Iceland," an empathy-based activity demonstrating how animals lose their homes due to climate change. Members showed strong engagement and emotional connection to environmental issues.</p>
+    </div>
+    <div class="project-card">
+      <div class="icon"><i class="fas fa-recycle"></i></div>
+      <h3>Assignment Competition</h3>
+      <p>Conducted assignment competition (January 10-18, 2026) on recycling & waste management in Bangladesh. Members explored challenges, impacts on people, and sustainable solutions.</p>
+    </div>
+    <div class="project-card">
+      <div class="icon"><i class="fas fa-leaf"></i></div>
+      <h3>Global Environmental Topics</h3>
+      <p>Educated members on interconnected global environmental crises including pandemics, natural disasters, air pollution, and microplastic contamination affecting our planet.</p>
+    </div>
+    <div class="project-card">
+      <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+      <h3>Student Engagement</h3>
+      <p>Built a thriving community of 364+ members united in environmental awareness and action. Created safe spaces for learning, discussion, and collaborative problem-solving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <h2><span data-i18n="gallery.title">Our</span> <span class="accent" data-i18n="gallery.main">Gallery</span></h2>
+    <p data-i18n="gallery.subtitle">Moments from our environmental initiatives</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500&h=500&fit=crop" alt="Activity">
+      <div class="gallery-overlay"><p data-i18n="gallery.activities">Environmental Activities</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=500&h=500&fit=crop" alt="Sustainability">
+      <div class="gallery-overlay"><p data-i18n="gallery.sustainability">Sustainability</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1532996122724-8f3c2cd83c5d?w=500&h=500&fit=crop" alt="Teamwork">
+      <div class="gallery-overlay"><p data-i18n="gallery.community">Community</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-header">
+    <h2><span data-i18n="team.title">Our</span> <span class="accent" data-i18n="team.main">Leadership</span></h2>
+    <p data-i18n="team.subtitle">Meet the dedicated educators and students driving our mission</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-member">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.51 AM (1).JPG" alt="MD. Mahbubur Rahman">
+      <h3>MD. Mahbubur Rahman</h3>
+      <p data-i18n="team.teacher">Teacher Advisor - Morning Shift</p>
+    </div>
+    <div class="team-member">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.51 AM.JPG" alt="MD. Shahadot Hossain">
+      <h3>MD. Shahadot Hossain</h3>
+      <p data-i18n="team.teacher">Teacher Advisor - Day Shift</p>
+    </div>
+    <div class="team-member">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.47 AM.JPG" alt="President">
+      <h3 data-i18n="team.president">President</h3>
+      <p data-i18n="team.leader">Student Leader</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-header">
+    <h2><span data-i18n="events.title">Upcoming</span> <span class="accent" data-i18n="events.main">Events</span></h2>
+    <p data-i18n="events.subtitle">Join us on this environmental journey</p>
+  </div>
+  <div class="events-list">
+    <div class="event-item">
+      <strong>Club Founding & Member Drive</strong>
+      <p>29 October 2025 • Official launch with 364+ enthusiastic members</p>
+    </div>
+    <div class="event-item">
+      <strong>Awareness Sessions Series</strong>
+      <p>October 29 - November 8, 2025 • Morning & Day shift presentations on global environmental issues</p>
+    </div>
+    <div class="event-item">
+      <strong>Iceland Empathy Game</strong>
+      <p>Early November 2025 • Interactive climate change awareness activity</p>
+    </div>
+    <div class="event-item">
+      <strong>Assignment Competition</strong>
+      <p>January 10-18, 2026 • Recycling & waste management challenge</p>
+    </div>
+    <div class="event-item">
+      <strong>Upcoming Activities</strong>
+      <p>Post-Annual Exams • New initiatives and projects launching soon</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="section-header">
+    <h2><span data-i18n="join.title">Join Our</span> <span class="accent" data-i18n="join.main">Movement</span></h2>
+    <p data-i18n="join.subtitle">Be part of the environmental revolution</p>
+  </div>
+  <div class="form-container">
+    <form action="https://formspree.io/f/mwkgrabc" method="POST">
+      <input type="text" name="name" data-i18n="form.name" placeholder="Full Name" required>
+      <input type="email" name="email" data-i18n="form.email" placeholder="Email Address" required>
+      <textarea name="message" data-i18n="form.message" placeholder="Why join us?" required></textarea>
+      <button type="submit" data-i18n="form.submit">Submit Application</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <h2><span data-i18n="contact.title">Get In</span> <span class="accent" data-i18n="contact.main">Touch</span></h2>
+    <p data-i18n="contact.subtitle">We'd love to hear from you</p>
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <i class="fas fa-envelope"></i>
+      <p>bgghsecofficial@gmail.com</p>
+    </div>
+    <div class="contact-card">
+      <i class="fas fa-phone"></i>
+      <p>+880 1855-921424</p>
+    </div>
+    <div class="contact-card">
+      <i class="fas fa-map-marker-alt"></i>
+      <p data-i18n="contact.address">Bogura, Rajshahi Division, Bangladesh</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer><span data-i18n="footer.text">&copy; 2025-2026 BGGHSEC • Founded 29 October 2025 • All rights reserved</span></footer>
+
+<!-- NEW PAGES NAVIGATION -->
+<div style="position:fixed; bottom:80px; right:20px; z-index:998; display:flex; flex-direction:column; gap:10px;">
+  <a href="pages/about.html" class="page-link" title="About Us">
+    <i class="fas fa-info"></i>
+  </a>
+  <a href="pages/members.html" class="page-link" title="Members">
+    <i class="fas fa-users"></i>
+  </a>
+  <a href="pages/blog.html" class="page-link" title="Blog">
+    <i class="fas fa-blog"></i>
+  </a>
+</div>
+
+<script>
+// Live Time
+function updateTime() {
+  const now = new Date();
+  document.getElementById('time-display').textContent = now.toLocaleTimeString('en-US', { 
+    hour: '2-digit', 
+    minute: '2-digit', 
+    second: '2-digit',
+    hour12: true 
+  });
+}
+setInterval(updateTime, 1000);
+updateTime();
+
+// Counter
+setInterval(() => {
+  document.getElementById('member-count').textContent = 47 + Math.floor(Math.random() * 5);
+}, 5000);
+
+// Stats Animation
+function animateStats() {
+  const elements = document.querySelectorAll('[data-target]');
+  if (elements.length === 0) return;
+  
+  elements.forEach(el => {
+    if (el.dataset.animated) return;
+    el.dataset.animated = 'true';
+    
+    const target = parseInt(el.dataset.target);
+    if (isNaN(target)) return;
+    
+    let current = 0;
+    const timer = setInterval(() => {
+      current += target / 50;
+      if (current >= target) {
+        el.textContent = target.toLocaleString();
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(current).toLocaleString();
+      }
+    }, 30);
+  });
+}
+
+// Scroll Observer
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.target.id === 'stats') {
+        animateStats();
+      }
+    });
+  }, { threshold: 0.3 });
+  
+  const statsSection = document.getElementById('stats');
+  if (statsSection) observer.observe(statsSection);
+}
+
+// Weather - Error Handling
+function fetchWeather() {
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=24.8505&longitude=89.3680&current=temperature_2m&timezone=auto')
+    .then(r => {
+      if (!r.ok) throw new Error('Network error');
+      return r.json();
+    })
+    .then(d => {
+      if (d.current && d.current.temperature_2m !== undefined) {
+        document.getElementById('weather-temp').textContent = Math.round(d.current.temperature_2m) + '°C';
+      }
+    })
+    .catch(() => {
+      document.getElementById('weather-temp').textContent = '🌡️ N/A';
+    });
+}
+fetchWeather();
+
+// Mobile Menu Enhancement
+document.querySelectorAll('header nav a').forEach(link => {
+  link.addEventListener('click', function() {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  });
+});
+
+// Prevent Layout Shift
+window.addEventListener('load', () => {
+  document.body.style.overflow = 'auto';
+});
+
+// TRANSLATIONS
+const translations = {
+  en: {
+    'nav.home': 'Home',
+    'nav.impact': 'Impact',
+    'nav.projects': 'Projects',
+    'nav.gallery': 'Gallery',
+    'nav.team': 'Team',
+    'nav.events': 'Events',
+    'nav.join': 'Join',
+    'hero.title': 'Welcome to BGGHSEC',
+    'hero.subtitle': 'Uniting 364+ students to protect the environment and build a sustainable future',
+    'hero.btnJoin': 'Join Our Mission',
+    'hero.btnLearn': 'Learn More',
+    'stats.title': 'Our',
+    'stats.impact': 'Impact',
+    'stats.subtitle': 'Making a real difference in our community since October 2025',
+    'stats.members': 'Active Members',
+    'projects.title': 'Our',
+    'projects.main': 'Initiatives',
+    'projects.subtitle': 'Launched in October 2025 with powerful environmental campaigns',
+    'gallery.title': 'Our',
+    'gallery.main': 'Gallery',
+    'gallery.subtitle': 'Moments from our environmental awareness sessions and events',
+    'team.title': 'Our',
+    'team.main': 'Leadership',
+    'team.subtitle': 'Meet the dedicated educators and students driving our mission',
+    'team.teacher': 'Teacher Advisor',
+    'team.president': 'President',
+    'team.leader': 'Student Leader',
+    'events.title': 'Our',
+    'events.main': 'Journey',
+    'events.subtitle': 'Key milestones and upcoming environmental initiatives',
+    'join.title': 'Join Our',
+    'join.main': 'Movement',
+    'join.subtitle': 'Become part of 364+ members making environmental change',
+    'form.name': 'Full Name',
+    'form.email': 'Email Address',
+    'form.message': 'Why join us?',
+    'form.submit': 'Submit Application',
+    'contact.title': 'Get In',
+    'contact.main': 'Touch',
+    'contact.subtitle': "We'd love to hear from you",
+    'contact.address': 'Bogura, Rajshahi Division, Bangladesh',
+    'footer.text': '© 2025-2026 BGGHSEC • Founded 29 October 2025 • All rights reserved'
+  },
+  bn: {
+    'nav.home': 'হোম',
+    'nav.impact': 'প্রভাব',
+    'nav.projects': 'প্রকল্প',
+    'nav.gallery': 'গ্যালারি',
+    'nav.team': 'দল',
+    'nav.events': 'ইভেন্ট',
+    'nav.join': 'যোগদান করুন',
+    'hero.title': 'BGGHSEC এ স্বাগতম',
+    'hero.subtitle': 'পরিবেশ রক্ষা এবং টেকসই ভবিষ্যৎ নির্মাণের জন্য ৩৬৪+ শিক্ষার্থীদের একত্রিত করা',
+    'hero.btnJoin': 'আমাদের মিশনে যোগ দিন',
+    'hero.btnLearn': 'আরও জানুন',
+    'stats.title': 'আমাদের',
+    'stats.impact': 'প্রভাব',
+    'stats.subtitle': 'অক্টোবর ২০২৫ থেকে আমাদের সম্প্রদায়ে বাস্তব পরিবর্তন আনছি',
+    'stats.members': 'সক্রিয় সদস্য',
+    'projects.title': 'আমাদের',
+    'projects.main': 'উদ্যোগ',
+    'projects.subtitle': 'অক্টোবর ২০২৫ এ শক্তিশালী পরিবেশগত প্রচারাভিযান শুরু',
+    'gallery.title': 'আমাদের',
+    'gallery.main': 'গ্যালারি',
+    'gallery.subtitle': 'আমাদের পরিবেশগত সচেতনতা সেশন এবং ইভেন্টের মুহূর্ত',
+    'team.title': 'আমাদের',
+    'team.main': 'নেতৃত্ব',
+    'team.subtitle': 'আমাদের মিশন চালনাকারী নিবেদিত শিক্ষক এবং শিক্ষার্থীদের সাথে দেখা করুন',
+    'team.teacher': 'শিক্ষক উপদেষ্টা',
+    'team.president': 'সভাপতি',
+    'team.leader': 'শিক্ষার্থী নেতা',
+    'events.title': 'আমাদের',
+    'events.main': 'যাত্রা',
+    'events.subtitle': 'মূল মাইলফলক এবং আসন্ন পরিবেশগত উদ্যোগ',
+    'join.title': 'আমাদের সাথে যোগ দিন',
+    'join.main': 'আন্দোলন',
+    'join.subtitle': 'পরিবেশগত পরিবর্তন আনা ৩৬৪+ সদস্যের অংশ হন',
+    'form.name': 'পূর্ণ নাম',
+    'form.email': 'ইমেল ঠিকানা',
+    'form.message': 'কেন যোগ দিতে চান?',
+    'form.submit': 'আবেদন জমা দিন',
+    'contact.title': 'যোগাযোগ করুন',
+    'contact.main': 'আমাদের সাথে',
+    'contact.subtitle': 'আমরা আপনার কথা শুনতে চাই',
+    'contact.address': 'বগুড়া, রাজশাহী বিভাগ, বাংলাদেশ',
+    'footer.text': '© ২০২৫-২০২৬ BGGHSEC • ২৯ অক্টোবর ২0২৫ প্রতিষ্ঠিত • সর্বাধিকার সংরক্ষিত'
+  }
+};
+
+// Language Switching Function
+let currentLanguage = localStorage.getItem('lang') || 'en';
+
+function setLanguage(lang) {
+  currentLanguage = lang;
+  localStorage.setItem('lang', lang);
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang][key]) {
+        el.placeholder = translations[lang][key];
+      }
+    }
+  });
+  
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+}
+
+// Language Button Listeners
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+// Initialize Language
+setLanguage(currentLanguage);
+
+// Button Navigation
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href !== '#') {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+});
+
+// Page Link Hover Effects
+document.querySelectorAll('.page-link').forEach(link => {
+  link.addEventListener('mouseover', function() {
+    this.style.background = '#10b981';
+    this.style.transform = 'scale(1.1)';
+  });
+  link.addEventListener('mouseout', function() {
+    this.style.background = '#34d399';
+    this.style.transform = 'scale(1)';
+  });
+});
+</script>
+</body>
+</html>
+

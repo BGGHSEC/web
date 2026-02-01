@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About BGGHSEC — Bogura Govt. Girls' High School Environment Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+  :root{
+    --bg:#0b1220;
+    --card:#0f1724;
+    --muted:#9aa6b2;
+    --accent:#34d399;
+    --accent-strong:#10b981;
+    --glass: rgba(255,255,255,0.03);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit', sans-serif; background:var(--bg); color:#e6eef6; }
+  a { text-decoration:none; color:inherit; }
+  header {
+    background:linear-gradient(180deg, rgba(15,23,42,0.96), rgba(10,15,25,0.9));
+    padding:18px 24px; position:fixed; width:100%; z-index:1000;
+    box-shadow:0 4px 18px rgba(2,6,23,0.6); border-bottom:1px solid rgba(255,255,255,0.03);
+    display:flex; align-items:center; gap:20px;
+  }
+  .logo { font-weight:800; color:var(--accent); font-size:18px; }
+  nav { margin-left:auto; display:flex; gap:16px; align-items:center; }
+  nav a { color:var(--muted); padding:8px 12px; border-radius:8px; font-weight:600; transition:all .15s; }
+  nav a:hover, nav .active { color:#051018; background:var(--accent); }
+  .container { max-width:900px; margin:0 auto; padding:120px 40px 60px; }
+  h2 { font-size:38px; color:var(--accent); margin:40px 0 20px; }
+  p { font-size:16px; line-height:1.8; color:#cbd5e1; margin-bottom:15px; }
+  .mission-box, .vision-box {
+    background:#1e293b; border-left:4px solid #34d399; padding:30px; margin:30px 0; border-radius:8px;
+  }
+  .team-section {
+    margin:40px 0 0 0;
+    background:linear-gradient(90deg,#1e293b 80%,#10b98111 100%);
+    border-radius:10px; padding:28px 24px;
+    border-left:4px solid #10b981;
+  }
+  .team-section h3 { color:#10b981; margin-top:0; }
+  .back-btn { display:inline-block; margin:20px 0; padding:12px 24px; background:#34d399; color:#0f172a; border-radius:6px; font-weight:700; transition:all 0.3s; }
+  .back-btn:hover { background:#10b981; transform:translateX(-5px); }
+  @media(max-width:768px) {
+    .container { padding:80px 20px 40px; }
+    h2 { font-size:28px; }
+    p { font-size:14px; }
+  }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><i class="fas fa-leaf"></i> BGGHSEC</div>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a class="active" href="#">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>About BGGHSEC</h2>
+    <p>BGGHSEC (Bogura Govt. Girls' High School Environment Club) is a student-driven initiative dedicated to environmental awareness, sustainability, and positive change within our school and community.</p>
+    <div class="mission-box">
+      <h3 style="color:#34d399; margin-top:0;">🎯 Our Mission</h3>
+      <p>To unite students in protecting the environment and building a sustainable future through awareness, engagement, and action. We believe that education and empathy are the keys to environmental change.</p>
+    </div>
+    <div class="vision-box">
+      <h3 style="color:#34d399; margin-top:0;">🌱 Our Vision</h3>
+      <p>To create a generation of environmentally conscious leaders who understand the interconnection between global environmental crises and their local communities, and who are empowered to take meaningful action.</p>
+    </div>
+    <h2>What We Do</h2>
+    <p>From late October to the first week of November 2025, we presented 8 comprehensive awareness sessions covering global environmental issues including COVID-19, Amazon wildfires, flood trauma, the "zombie virus," PM2.5 air pollution, and microplastics. These sessions were held for both morning and day shifts.</p>
+    <p>We organized the "Iceland" empathy game to demonstrate how animals lose their homes due to climate change, and our members showed strong engagement and emotional connection to environmental issues.</p>
+    <p>In January 2026, we conducted an assignment competition on recycling and waste management in Bangladesh, exploring challenges, impacts on people, and sustainable solutions.</p>
+    <ul style="list-style:square inside;">
+    <div class="team-section">
+      <h3>👩‍🏫 Teacher Advisors</h3>
+      <p><strong>MD. Mahbubur Rahman</strong> — Morning Shift Advisor</p>
+      <p><strong>MD. Shahadot Hossain</strong> — Day Shift Advisor</p>
+      <h3>🌟 Club Leadership (2025-2028)</h3>
+      <ul style="list-style:square inside;">
+        <li><strong>President:</strong> Mushrat Mahjabin Maha</li>
+        <li><strong>Study and Analysis:</strong> Mushrat Mahjabin Maha, Mahabuba Akter Mou</li>
+        <li><strong>Project Planning and Reporting:</strong>Rupanti Barua, Jannatul Maowa</li>
+        <li><strong>Human Resources:</strong>Jannatul Maowa (Mahi) , Rubaiya Razzak</li>
+        <li><strong>Fund Management:</strong>Fariha Jahan,Moumita Akter</li>
+        <li><strong>Media and Public Relations (PR):</strong>Anika Tabassum</li>
+      </ul>
+   
+      </ul>
+    </div>
+    <h2>Join Us</h2>
+    <p>Are you passionate about the environment? Do you want to make a difference and develop your leadership skills? BGGHSEC welcomes all students who are ready to take action for a better world. Together, we can create lasting change!</p>
+    <a href="../index.html" class="back-btn">← Back to Home</a>
+  </div>
+</body>
+</html>

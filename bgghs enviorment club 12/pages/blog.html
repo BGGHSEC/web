@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — BGGHSEC Environmental Insights</title>
+  <meta name="description" content="BGGHSEC Environmental Insights — articles, updates, and resources from Bogura Govt. Girls' High School Environment Club.">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+  /* Base styles */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit', sans-serif; background:var(--bg); color:#e6eef6; }
+  a { text-decoration:none; color:inherit; }
+
+  /* Professional color variables & improved base */
+  :root{
+    --bg:#0b1220;
+    --card:#0f1724;
+    --muted:#9aa6b2;
+    --accent:#34d399;
+    --accent-strong:#10b981;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  /* Header styles */
+  header {
+    background:linear-gradient(180deg, rgba(15,23,42,0.96), rgba(10,15,25,0.9));
+    padding:18px 24px; position:fixed; width:100%; z-index:1000;
+    box-shadow:0 4px 18px rgba(2,6,23,0.6); border-bottom:1px solid rgba(255,255,255,0.03);
+    display:flex; align-items:center; gap:20px;
+  }
+  .logo { font-weight:800; color:var(--accent); font-size:18px; }
+  nav { margin-left:auto; display:flex; gap:16px; align-items:center; }
+  nav a { color:var(--muted); padding:8px 12px; border-radius:8px; font-weight:600; transition:all .15s; }
+  nav a:hover, nav .active { color:#051018; background:var(--accent); }
+
+  .skip-link {
+    position: absolute; left:12px; top:12px; background:#051018; color:var(--accent);
+    padding:8px 12px; border-radius:6px; z-index:1100; transform:translateY(-120%);
+  }
+  .skip-link:focus { transform:translateY(0); outline:2px solid var(--accent); }
+
+  /* Main container */
+  .container { max-width:1100px; margin:0 auto; padding:120px 40px 60px; }
+
+  h2 { font-size:38px; color:var(--accent); margin-bottom:30px; text-align:left; }
+
+  /* Blog card tweaks - semantic, compact, professional */
+  .blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
+  .blog-card { background:linear-gradient(180deg, var(--card), rgba(10,14,20,0.95)); border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); transition:transform .25s ease, box-shadow .25s ease; }
+  .blog-card:hover { transform:translateY(-6px); box-shadow:0 18px 50px rgba(2,6,23,0.6); }
+  .blog-card > header { padding:18px; display:flex; gap:12px; align-items:center; }
+  .blog-card figure { width:64px; height:64px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent-strong)); display:flex; align-items:center; justify-content:center; color:#021018; font-weight:800; font-size:20px; flex-shrink:0; }
+  .blog-card h3 { margin:0; color:var(--accent); font-size:18px; }
+  .meta { padding:0 18px 12px; color:var(--muted); font-size:13px; display:flex; gap:8px; align-items:center; }
+  .excerpt { padding:0 18px 18px; color:#c8d3de; font-size:14px; line-height:1.6; }
+  .read-more { display:inline-block; margin:0 18px 18px; padding:8px 14px; background:var(--accent); color:#051018; border-radius:8px; font-weight:700; text-decoration:none; }
+  .read-more:hover { background:var(--accent-strong); }
+
+  /* AI CHATBOT STYLES - ELEGANT IMPROVEMENTS */
+  .ai-chatbot-toggle {
+    position:fixed; bottom:30px; right:30px; z-index:999;
+    width:62px; height:62px; border-radius:50%;
+    background:linear-gradient(135deg, #34d399 60%, #10b981 100%);
+    box-shadow:0 8px 32px 0 rgba(52,211,153,0.18), 0 1.5px 8px 0 #0005;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; border:none; color:#0f172a; font-size:30px;
+    transition:box-shadow 0.2s, transform 0.2s, background 0.2s;
+    outline:none;
+  }
+  .ai-chatbot-toggle:focus-visible { box-shadow:0 0 0 3px #10b98188,0 8px 32px 0 rgba(52,211,153,0.18); }
+  .ai-chatbot-toggle:hover {
+    transform:scale(1.08) rotate(-6deg);
+    background:linear-gradient(135deg, #10b981 60%, #34d399 100%);
+    box-shadow:0 12px 40px 0 rgba(52,211,153,0.28), 0 2px 12px 0 #0007;
+  }
+
+  .ai-chatbot-window {
+    position:fixed; bottom:100px; right:30px; z-index:999;
+    width:370px; max-width:95vw; background:rgba(30,41,59,0.98);
+    border-radius:16px; border:1.5px solid #34d399;
+    box-shadow:0 24px 64px 0 rgba(52,211,153,0.18), 0 2px 12px 0 #0007;
+    display:none; flex-direction:column; max-height:540px;
+    animation:slideUp 0.32s cubic-bezier(.4,1.6,.4,1);
+    overflow:hidden;
+    backdrop-filter:blur(2.5px);
+  }
+  .ai-chatbot-window.active { display:flex; }
+
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(32px) scale(0.98);}
+    to { opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .ai-header {
+    background:linear-gradient(90deg, #34d399 70%, #10b981 100%);
+    color:#0f172a;
+    padding:18px 20px 16px 22px;
+    border-radius:16px 16px 0 0;
+    font-weight:800;
+    font-size:1.13rem;
+    display:flex; justify-content:space-between; align-items:center;
+    box-shadow:0 2px 8px 0 #10b98122;
+    letter-spacing:0.01em;
+  }
+  .ai-header .close {
+    cursor:pointer; font-size:22px; font-weight:700; color:#0f172a;
+    background:none; border:none; padding:0 4px;
+    border-radius:4px; transition:background 0.15s;
+  }
+  .ai-header .close:hover, .ai-header .close:focus-visible {
+    background:#10b98133;
+    outline:none;
+  }
+
+  .ai-messages {
+    flex:1; overflow-y:auto; padding:20px 18px 12px 18px;
+    display:flex; flex-direction:column; gap:14px;
+    background:linear-gradient(180deg, #1e293b 90%, #0f172a 100%);
+    scrollbar-width:thin; scrollbar-color:#34d399 #1e293b;
+  }
+  .ai-messages::-webkit-scrollbar { width:7px; }
+  .ai-messages::-webkit-scrollbar-thumb { background:#34d39955; border-radius:6px; }
+
+  .ai-message {
+    padding:13px 16px; border-radius:10px; max-width:92%; word-wrap:break-word;
+    font-size:15px; box-shadow:0 1px 6px 0 #0002;
+    transition:background 0.2s;
+  }
+  .ai-message.bot {
+    background:linear-gradient(90deg,#0f172a 80%,#34d39922 100%);
+    color:#34d399; border-left:3.5px solid #34d399;
+    align-self:flex-start;
+    font-weight:500;
+  }
+  .ai-message.user {
+    background:linear-gradient(90deg,#34d399 80%,#10b981 100%);
+    color:#021018; align-self:flex-end; font-weight:600;
+    border-right:3.5px solid #10b981;
+  }
+
+  .ai-input-container {
+    padding:14px 14px 14px 16px; border-top:1.5px solid #34d39933;
+    display:flex; gap:10px; background:rgba(15,23,42,0.98);
+  }
+  .ai-input {
+    flex:1; padding:11px 12px; background:#0f172a; border:1.5px solid #34d399;
+    border-radius:7px; color:#e2e8f0; font-family:'Outfit', sans-serif;
+    font-size:15px; transition:border 0.2s, box-shadow 0.2s;
+    box-shadow:0 1px 4px 0 #10b98111;
+  }
+  .ai-input:focus { outline:none; border-color:#10b981; box-shadow:0 0 0 2px #10b98133; }
+
+  .ai-send-btn {
+    padding:0 18px; background:linear-gradient(90deg,#34d399 70%,#10b981 100%);
+    color:#0f172a; border:none; border-radius:7px; cursor:pointer;
+    font-weight:800; font-size:15px; transition:background 0.2s, color 0.2s;
+    box-shadow:0 1px 6px 0 #10b98122;
+    letter-spacing:0.01em;
+  }
+  .ai-send-btn:hover, .ai-send-btn:focus-visible {
+    background:linear-gradient(90deg,#10b981 70%,#34d399 100%);
+    color:#021018;
+    outline:none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+  }
+
+  @media(max-width:768px) {
+    .container { padding:100px 20px 40px; }
+    .ai-chatbot-window { width:300px; }
+  }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="logo"><i class="fas fa-leaf"></i> BGGHSEC</div>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a class="active" href="#">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <h2>Environmental Insights & Updates</h2>
+
+    <div class="blog-grid">
+      <!-- Example: convert cards to semantic articles -->
+      <article class="blog-card" role="article" aria-labelledby="post1-title">
+        <header>
+          <figure aria-hidden="true">🌍</figure>
+          <div>
+            <h3 id="post1-title">Understanding PM2.5 Air Pollution</h3>
+            <div class="meta"><span>By Club Team</span> • <time datetime="2025-10-29">29 Oct 2025</time></div>
+          </div>
+        </header>
+        <p class="excerpt">Learn about how PM2.5 particles affect our health and environment. We discussed sources, impacts, and practical solutions.</p>
+        <a class="read-more" href="#">Read article</a>
+      </article>
+
+      <article class="blog-card" role="article" aria-labelledby="post2-title">
+        <header>
+          <figure aria-hidden="true">♻️</figure>
+          <div>
+            <h3 id="post2-title">Bangladesh's Waste Management Challenge</h3>
+            <div class="meta"><span>By Club Team</span> • <time datetime="2026-01-10">10 Jan 2026</time></div>
+          </div>
+        </header>
+        <p class="excerpt">Our assignment competition focused on recycling and waste management—youth-led ideas for practical change.</p>
+        <a class="read-more" href="#">Read article</a>
+      </article>
+
+      <article class="blog-card" role="article" aria-labelledby="post3-title">
+        <header>
+          <figure aria-hidden="true">🦁</figure>
+          <div>
+            <h3 id="post3-title">The Iceland Empathy Game Experience</h3>
+            <div class="meta"><span>By Club Team</span> • <time datetime="2025-11-05">5 Nov 2025</time></div>
+          </div>
+        </header>
+        <p class="excerpt">Discover how our interactive empathy game helped members understand the impact of climate change on animal habitats and biodiversity.</p>
+        <a class="read-more" href="#">Read article</a>
+      </article>
+
+      <article class="blog-card" role="article" aria-labelledby="post4-title">
+        <header>
+          <figure aria-hidden="true">🌱</figure>
+          <div>
+            <h3 id="post4-title">Microplastics: The Hidden Threat</h3>
+            <div class="meta"><span>By Club Team</span> • <time datetime="2025-11-02">2 Nov 2025</time></div>
+          </div>
+        </header>
+        <p class="excerpt">Microplastics are everywhere—in our oceans, soil, and even the air we breathe. Learn how we can reduce their impact on our environment.</p>
+        <a class="read-more" href="#">Read article</a>
+      </article>
+
+      <article class="blog-card" role="article" aria-labelledby="post5-title">
+        <header>
+          <figure aria-hidden="true">🔥</figure>
+          <div>
+            <h3 id="post5-title">Global Environmental Crises We Face</h3>
+            <div class="meta"><span>By Club Team</span> • <time datetime="2025-11-01">1 Nov 2025</time></div>
+          </div>
+        </header>
+        <p class="excerpt">From COVID-19 pandemic effects to Amazon wildfires and flooding, understand the interconnected global environmental challenges affecting our world.</p>
+        <a class="read-more" href="#">Read article</a>
+      </article>
+
+      <article class="blog-card" role="article" aria-labelledby="post6-title">
+        <header>
+          <figure aria-hidden="true">👥</figure>
+          <div>
+            <h3 id="post6-title">Growing Our Community</h3>
+            <div class="meta"><span>By Club Team</span> • <time datetime="2025-10-29">29 Oct 2025</time></div>
+          </div>
+        </header>
+        <p class="excerpt">With 364+ members joining BGGHSEC in just days, we're building a powerful movement of young environmental leaders committed to change.</p>
+        <a class="read-more" href="#">Read article</a>
+      </article>
+    </div>
+
+    <a href="../index.html" class="back-btn" style="margin-top:28px;">← Back to Home</a>
+  </main>
+
+  <!-- Fake Blog Modal -->
+  <div id="fakeBlogModal" style="display:none;position:fixed;z-index:2000;left:0;top:0;width:100vw;height:100vh;background:rgba(15,23,42,0.92);backdrop-filter:blur(2px);align-items:center;justify-content:center;">
+    <div style="background:#1e293b;color:#e2e8f0;max-width:540px;width:90vw;padding:36px 28px 28px 28px;border-radius:14px;box-shadow:0 8px 40px #0008;position:relative;">
+      <button id="closeFakeBlog" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#34d399;font-size:22px;cursor:pointer;" aria-label="Close">&times;</button>
+      <h2 id="fakeBlogTitle" style="color:#34d399;font-size:2rem;margin-bottom:18px;">Blog Title</h2>
+      <div id="fakeBlogDate" style="color:#94a3b8;font-size:14px;margin-bottom:18px;">Date</div>
+      <div id="fakeBlogContent" style="font-size:16px;line-height:1.7;color:#cbd5e1;">
+        <!-- Blog content will be injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CHATBOT -->
+  <button class="ai-chatbot-toggle" id="aiToggle" aria-controls="aiChatbot" aria-expanded="false" title="Open EcoBot">
+    <i class="fas fa-robot" aria-hidden="true"></i>
+    <span class="sr-only">Open EcoBot</span>
+  </button>
+
+  <div class="ai-chatbot-window" id="aiChatbot" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ecobot-title">
+    <div class="ai-header">
+      <span id="ecobot-title">🌱 EcoBot Assistant</span>
+      <button class="close" id="aiClose" aria-label="Close chatbot" type="button">&times;</button>
+    </div>
+    <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+    <div class="ai-input-container">
+      <input type="text" class="ai-input" id="aiInput" placeholder="Ask about environment..." aria-label="Ask EcoBot" autocomplete="off">
+      <button class="ai-send-btn" id="aiSend" aria-label="Send message" type="button">Send</button>
+    </div>
+  </div>
+<script>
+// --- Blog Modal Logic ---
+const fakeBlogs = [
+  {
+    title: "Understanding PM2.5 Air Pollution",
+    date: "29 October 2025",
+    content: "PM2.5 refers to fine particulate matter less than 2.5 micrometers in diameter. These particles can penetrate deep into the lungs and even enter the bloodstream, causing respiratory and cardiovascular issues. Major sources include vehicle emissions, industrial processes, and burning of biomass. Reducing PM2.5 requires cleaner fuels, better regulations, and increased public awareness."
+  },
+  {
+    title: "Bangladesh's Waste Management Challenge",
+    date: "10 January 2026",
+    content: "Bangladesh faces significant challenges in waste management due to rapid urbanization and limited recycling infrastructure. Community-driven initiatives, education, and innovative recycling projects are essential for a cleaner future. Our club encourages students to reduce, reuse, and recycle to minimize waste."
+  },
+  {
+    title: "The Iceland Empathy Game Experience",
+    date: "5 November 2025",
+    content: "The 'Iceland' empathy game helps participants understand the impact of climate change on animal habitats. Through role-play and interactive scenarios, students experience the challenges faced by wildlife and learn the importance of conservation and empathy."
+  },
+  {
+    title: "Microplastics: The Hidden Threat",
+    date: "2 November 2025",
+    content: "Microplastics are tiny plastic fragments found in water, soil, and air. They originate from larger plastic debris breaking down and from products like synthetic clothing. Microplastics can harm aquatic life and may enter the human food chain. Reducing plastic use and supporting clean-up efforts are key solutions."
+  },
+  {
+    title: "Global Environmental Crises We Face",
+    date: "1 November 2025",
+    content: "From pandemics to wildfires and floods, global environmental crises are interconnected. Addressing these challenges requires international cooperation, science-based policies, and grassroots action. Our club educates members on these issues and promotes sustainable solutions."
+  },
+  {
+    title: "Growing Our Community",
+    date: "29 October 2025",
+    content: "Our club has rapidly grown to over 364 members, reflecting the passion of students for environmental action. We welcome new members to join our mission, participate in events, and make a positive impact in our school and beyond."
+  }
+];
+function setupFakeBlogModal() {
+  document.querySelectorAll('.read-more').forEach((btn, idx) => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const blog = fakeBlogs[idx % fakeBlogs.length];
+      document.getElementById('fakeBlogTitle').textContent = blog.title;
+      document.getElementById('fakeBlogDate').textContent = blog.date;
+      document.getElementById('fakeBlogContent').textContent = blog.content;
+      document.getElementById('fakeBlogModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  document.getElementById('closeFakeBlog').onclick = function() {
+    document.getElementById('fakeBlogModal').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') {
+      document.getElementById('fakeBlogModal').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', setupFakeBlogModal);
+
+// --- AI Chatbot Logic ---
+const ecoResponses = {
+  'hello|hi|hey': '👋 Hello! Welcome to BGGHSEC. How can I help you learn about environmental issues today?',
+  'club|bgghsec|about': '🌍 BGGHSEC is the Bogura Govt. Girls\' High School Environment Club, founded on 29 October 2025 with 364+ members. We focus on environmental awareness and action!',
+  'members|join': '👥 We have 364+ passionate members! Join us by filling out the form on our main website. Every student can make a difference!',
+  'pm2.5|air|pollution': '💨 PM2.5 refers to tiny particles (2.5 micrometers) that damage air quality and health. These come from vehicles, factories, and burning. Solutions include reducing emissions and using air filters.',
+  'waste|recycling|trash': '♻️ Recycling and waste management are crucial! Separate waste into organic, recyclable, and non-recyclable. Bangladesh faces challenges in waste disposal that we\'re addressing.',
+  'microplastics|plastic': '🌊 Microplastics are tiny plastic particles found everywhere—oceans, soil, air. They come from degraded plastics. Reduce plastic use, support bans on single-use plastics!',
+  'climate|change|warming': '🌡️ Climate change is caused by greenhouse gas emissions. Effects include rising temperatures, flooding, and extreme weather. We can help by reducing carbon footprints and supporting renewable energy.',
+  'amazon|wildfires|fire': '🔥 Amazon wildfires destroy vital ecosystems and release carbon. Causes include deforestation and climate change. Support rainforest conservation efforts.',
+  'flooding|flood|disaster': '🌊 Flooding is worsening due to climate change and poor infrastructure. Bangladesh faces severe flood risks. Solutions include better drainage, mangrove restoration, and climate adaptation.',
+  'events|sessions|activities': '📅 We held 8 awareness sessions in October-November 2025, organized the "Iceland" empathy game, and conducted an assignment competition on waste management in January 2026.',
+  'game|iceland': '🦁 "Iceland" is our empathy game showing how climate change destroys animal habitats. Members experienced the emotional impact of environmental destruction.',
+  'zombie virus': '🦠 The "zombie virus" refers to ancient pathogens released by melting ice due to climate change. It shows how climate impacts human health and disease spread.',
+  'teacher|advisor': '👨‍🏫 Our teacher advisors are MD. Mahbubur Rahman (Morning Shift) and MD. Shahadot Hossain (Day Shift). They guide and support our environmental mission.',
+  'tips|eco|sustainable': '🌱 Eco-tips: Reduce plastic, conserve water, plant trees, use public transport, support renewable energy, recycle properly, and educate others about environmental protection!',
+  'default': '🤔 That\'s an interesting question! Ask me about environmental topics, our club\'s activities, climate change, sustainability, or ways to help the environment. What would you like to know?'
+};
+function findResponse(input) {
+  const msg = input.toLowerCase();
+  for (const key of Object.keys(ecoResponses)) {
+    if (key === 'default') continue;
+    const patterns = key.split('|').map(k => k.trim());
+    for (const pattern of patterns) {
+      try {
+        const regex = new RegExp('\\b' + pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+        if (regex.test(msg)) return ecoResponses[key];
+      } catch (e) {
+        if (msg.includes(pattern)) return ecoResponses[key];
+      }
+    }
+  }
+  return ecoResponses['default'];
+}
+
+// Conversation state
+let aiConversation = [
+  {
+    sender: "bot",
+    text: "👋 Hi! I'm EcoBot — ask me about climate, sustainability, or our club."
+  }
+];
+
+// Render all messages from conversation state
+const aiMessages = document.getElementById('aiMessages');
+function renderConversation() {
+  aiMessages.innerHTML = '';
+  aiConversation.forEach(msg => {
+    const div = document.createElement('div');
+    div.className = 'ai-message ' + (msg.sender === 'bot' ? 'bot' : 'user');
+    div.textContent = msg.text;
+    aiMessages.appendChild(div);
+  });
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+}
+renderConversation();
+
+// Accessibility improvements & focus management
+const aiToggle = document.getElementById('aiToggle');
+const aiChatbot = document.getElementById('aiChatbot');
+const aiClose = document.getElementById('aiClose');
+const aiInput = document.getElementById('aiInput');
+const aiSend = document.getElementById('aiSend');
+
+aiToggle.setAttribute('aria-expanded','false');
+aiChatbot.setAttribute('aria-hidden','true');
+
+aiToggle.addEventListener('click', () => {
+  const isOpen = aiChatbot.classList.toggle('active');
+  aiToggle.setAttribute('aria-expanded', String(isOpen));
+  aiChatbot.setAttribute('aria-hidden', String(!isOpen));
+  if (isOpen) {
+    setTimeout(() => aiInput.focus(), 100);
+  } else {
+    aiToggle.focus();
+  }
+});
+aiClose.addEventListener('click', () => {
+  aiChatbot.classList.remove('active');
+  aiToggle.setAttribute('aria-expanded','false');
+  aiChatbot.setAttribute('aria-hidden','true');
+  aiToggle.focus();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && aiChatbot.classList.contains('active')) {
+    aiChatbot.classList.remove('active');
+    aiToggle.setAttribute('aria-expanded','false');
+    aiChatbot.setAttribute('aria-hidden','true');
+    aiToggle.focus();
+  }
+});
+
+// Enhanced sendMessage to keep conversation context
+function sendMessage() {
+  const message = aiInput.value.trim();
+  if (!message) return;
+  aiConversation.push({ sender: "user", text: message });
+  renderConversation();
+  aiInput.value = '';
+  aiInput.focus();
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+  // Typing indicator
+  const typingMsg = document.createElement('div');
+  typingMsg.className = 'ai-message bot';
+  typingMsg.innerHTML = '<span style="opacity:.7;">EcoBot is typing<span class="dot1">.</span><span class="dot2">.</span><span class="dot3">.</span></span>';
+  aiMessages.appendChild(typingMsg);
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+  setTimeout(() => {
+    typingMsg.remove();
+    let botReply = findResponse(message);
+    if (/repeat/i.test(message) && aiConversation.length > 2) {
+      const lastUser = [...aiConversation].reverse().find(m => m.sender === "user" && m.text !== message);
+      if (lastUser) botReply = "🔁 You said: " + lastUser.text;
+    }
+    aiConversation.push({ sender: "bot", text: botReply });
+    renderConversation();
+  }, 650);
+}
+aiSend.addEventListener('click', sendMessage);
+aiInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+// Animate typing dots
+(function animateTypingDots(){
+  const style = document.createElement('style');
+  style.innerHTML = `
+    .dot1, .dot2, .dot3 { animation: blink 1.2s infinite; }
+    .dot2 { animation-delay: .2s; }
+    .dot3 { animation-delay: .4s; }
+    @keyframes blink { 0%,80%,100%{opacity:.2;} 40%{opacity:1;} }
+  `;
+  document.head.appendChild(style);
+})();
+</script>
+</body>
+</html>

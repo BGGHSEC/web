@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Members — BGGHSEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Outfit', sans-serif; background:#0f172a; color:#e2e8f0; }
+a { text-decoration:none; color:inherit; }
+
+header {
+  background:rgba(15,23,42,0.95); padding:15px 20px; position:fixed; width:100%; z-index:1000;
+  border-bottom:1px solid rgba(52,211,153,0.2);
+}
+header h1 { font-size:20px; font-weight:800; }
+header a { color:#34d399; margin-right:20px; }
+
+.container { max-width:1200px; margin:0 auto; padding:100px 40px 40px; }
+
+h2 { font-size:42px; color:#34d399; margin-bottom:40px; text-align:center; }
+
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:30px; margin:40px 0; }
+.stat { background:#1e293b; padding:30px; border-radius:12px; border-left:4px solid #34d399; text-align:center; }
+.stat .number { font-size:48px; color:#34d399; font-weight:800; }
+.stat .label { color:#94a3b8; margin-top:10px; }
+
+.back-btn { display:inline-block; padding:12px 24px; background:#34d399; color:#0f172a; border-radius:6px; font-weight:700; transition:all 0.3s; }
+.back-btn:hover { background:#10b981; }
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin: 40px 0;
+}
+.member-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 28px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(52,211,153,0.07);
+  border-left: 4px solid #34d399;
+  transition: box-shadow 0.2s;
+}
+.member-card:hover {
+  box-shadow: 0 16px 48px rgba(52,211,153,0.18);
+}
+.member-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #34d399;
+  margin-bottom: 18px;
+  background: #0f172a;
+}
+.member-info {
+  text-align: center;
+}
+.member-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 4px;
+}
+.member-role {
+  font-size: 15px;
+  color: #e2e8f0;
+  margin-bottom: 2px;
+}
+.member-school {
+  font-size: 13px;
+  color: #94a3b8;
+}
+.club-structure {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 28px 30px;
+  color: #cbd5e1;
+  font-size: 16px;
+  margin: 30px 0;
+  list-style: disc inside;
+  border-left: 4px solid #34d399;
+}
+.club-structure li {
+  margin-bottom: 12px;
+}
+.member-grid-small {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 30px 0 40px 0;
+}
+.member-card-small {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-left: 3px solid #34d399;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(52,211,153,0.06);
+}
+.member-photo-small {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #34d399;
+  margin-bottom: 8px;
+  background: #0f172a;
+}
+.member-name-small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 2px;
+  text-align: center;
+  word-break: break-word;
+}
+.member-role-small {
+  font-size: 12px;
+  color: #e2e8f0;
+  margin-bottom: 1px;
+  text-align: center;
+}
+.member-school-small {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+}
+.active-members-list {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 40px auto;
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 0 0 10px 0;
+  font-size: 15px;
+  box-shadow: 0 2px 8px rgba(52,211,153,0.06);
+}
+.member-row {
+  display: flex;
+  border-bottom: 1px solid #283447;
+  padding: 10px 18px;
+  align-items: center;
+}
+.member-row.header {
+  font-weight: 700;
+  color: #34d399;
+  background: #162032;
+  border-radius: 10px 10px 0 0;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.member-col {
+  flex: 1;
+  min-width: 0;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+.member-col.name { flex: 2; }
+.member-col.school { flex: 2; color: #94a3b8; }
+.member-col.role { flex: 1; color: #34d399; }
+.member-col.joined { flex: 1; color: #94a3b8; font-size: 13px; }
+@media(max-width:768px) {
+  .container { padding:80px 20px 40px; }
+  h2 { font-size:32px; }
+  .member-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .member-grid-small { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .active-members-list { font-size: 13px; }
+  .member-row { padding: 8px 6px; }
+}
+@media(max-width:480px) {
+  .member-grid { grid-template-columns: 1fr; }
+  .club-structure { padding: 18px 10px; font-size: 15px; }
+  .member-grid-small { grid-template-columns: 1fr 1fr; }
+  .member-card-small { padding: 8px 2px; }
+  .member-row { flex-direction: column; align-items: flex-start; padding: 8px 4px; }
+  .member-col { margin-bottom: 2px; }
+  .member-row.header { flex-direction: row; }
+}/* Floating WhatsApp Icon */
+.whatsapp-float{
+  position:fixed;
+  bottom:26px;
+  right:26px;
+  width:60px;
+  height:60px;
+  background:#25D366;
+  color:#0f172a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  box-shadow:0 10px 30px rgba(37,211,102,0.35);
+  z-index:1200;
+  transition:all 0.25s ease;
+}
+.whatsapp-float:hover{
+  transform:translateY(-6px) scale(1.05);
+  background:#1ebe5d;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../index.html" style="float:left;"><i class="fas fa-arrow-left"></i> Back</a>
+  <h1 style="text-align:center;"><i class="fas fa-users"></i> Our Members</h1>
+</header>
+
+<div class="container">
+  <h2>Member Statistics</h2>
+  
+  <div class="stats">
+    <div class="stat">
+      <div class="number">364+</div>
+      <div class="label">Active Members</div>
+    </div>
+    <div class="stat">
+      <div class="number">2</div>
+      <div class="label">Teacher Advisors</div>
+    </div>
+    <div class="stat">
+      <div class="number">8</div>
+      <div class="label">Sessions Held</div>
+    </div>
+    <div class="stat">
+      <div class="number">100%</div>
+      <div class="label">Engagement Rate</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:60px;">Join Our Community</h2>
+  <p style="text-align:center; font-size:18px; color:#cbd5e1; margin:30px 0;">We have 364+ passionate students dedicated to environmental protection. Become part of our growing community!</p>
+  
+  <div style="text-align:center; margin:40px 0;">
+    <a href="../index.html#join" class="back-btn">Join BGGHSEC</a>
+  </div>
+
+  <h2 style="margin-top:60px;">Executive Committee</h2>
+  <div class="member-grid">
+    <!-- Example executive members -->
+    <div class="member-card">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.47 AM.JPG" alt="President" class="member-photo">
+      <div class="member-info">
+        <div class="member-name">Mushrat Mahjabin Maha</div>
+        <div class="member-role">President</div>
+        <div class="member-school">Bogura Govt. Girls' High School</div>
+      </div>
+    </div>
+    <div class="member-card">
+      <img src= alt="Vice President" class="member-photo">
+      <div class="member-info">
+        <div class="member-name">Mahabuba Akter Mou</div>
+        <div class="member-role">Vice President</div>
+        <div class="member-school">Bogura Govt. Girls' High School</div>
+      </div>
+    </div>
+    <div class="member-card">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.48 AM.JPG" alt="Secretary" class="member-photo">
+      <div class="member-info">
+        <div class="member-name">Rupanti Barua</div>
+        <div class="member-role">General Secretary</div>
+        <div class="member-school">Bogura Govt. Girls' High School</div>
+      </div>
+    </div>
+    <div class="member-card">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.48 AM (1).JPG" alt="Treasurer" class="member-photo">
+      <div class="member-info">
+        <div class="member-name">Jannatul Maowa</div>
+        <div class="member-role">Treasurer</div>
+        <div class="member-school">Bogura Govt. Girls' High School</div>
+      </div>
+    </div>
+    <!-- Add more executive members as needed -->
+</div>
+  <h2 style="margin-top:60px;">Teacher Advisors</h2>
+  <div class="member-grid">
+    <div class="member-card">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.51 AM (1).JPG" alt="Advisor" class="member-photo">
+      <div class="member-info">
+        <div class="member-name">MD. Mahbubur Rahman</div>
+        <div class="member-role">Teacher Advisor (Morning Shift)</div>
+        <div class="member-school">Bogura Govt. Girls' High School</div>
+      </div>
+    </div>
+    <div class="member-card">
+      <img src="C:\Users\ishra\OneDrive\Desktop\website\bgghs enviorment club 12\WhatsApp Image 2026-01-31 at 8.58.51 AM.JPG" alt="Advisor" class="member-photo">
+      <div class="member-info">
+        <div class="member-name">MD. Shahadot Hossain</div>
+        <div class="member-role">Teacher Advisor (Day Shift)</div>
+        <div class="member-school">Bogura Govt. Girls' High School</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:60px;">Active Members</h2>
+  <div id="active-members-list" class="active-members-list">
+    <div class="member-row header">
+      <span class="member-col name">Name</span>
+      <span class="member-col school">School</span>
+      <span class="member-col role">Role</span>
+      <span class="member-col joined">Joined</span>
+    </div>
+    <!-- Member rows will be injected here by JS -->
+  </div>
+
+  <h2 style="margin-top:60px;">Club Structure & Roles</h2>
+  <ul class="club-structure">
+    <li><strong>President:</strong> Leads the club, oversees all activities, represents the club in official matters.</li>
+    <li><strong>Vice President:</strong> Supports the president, coordinates events, steps in as acting president if needed.</li>
+    <li><strong>General Secretary:</strong> Manages records, communications, and meeting minutes.</li>
+    <li><strong>Treasurer:</strong> Handles finances, fundraising, and budget planning.</li>
+    <li><strong>Teacher Advisors:</strong> Guide, mentor, and supervise club activities.</li>
+    <li><strong>Members:</strong> Participate in events, awareness campaigns, and environmental projects.</li>
+  </ul>
+
+  <h2 style="margin-top:60px;">How to Join</h2>
+  <p style="text-align:center; font-size:18px; color:#cbd5e1; margin:30px 0;">
+    Interested in joining? We welcome all students passionate about the environment!<br>
+    <a href="../index.html#join" class="back-btn" style="margin-top:20px;">Join BGGHSEC</a>
+  </p>
+
+  <a href="../index.html" class="back-btn">← Back to Home</a>
+</div>
+
+<script>
+// Example: Fetch members from a backend API or Google Sheet (replace with real endpoint)
+async function fetchMembers() {
+  // Replace with your actual API endpoint or Google Sheet JSON URL
+  // For demo, using static data
+  return [
+    { name: "Jannatul Maowa [ Mahi]", school: "BGGHSEC", role: "Human Resources", joined: "2025-10-29" },
+    { name: "Rabiya Razzak", school: "BGGHSEC", role: "Human Resources", joined: "2025-10-29" },
+    { name: "Faria Jahan", school: "BGGHSEC", role: "Fund Management", joined: "2025-10-29" },
+    { name: "Moumita Akter", school: "BGGHSEC", role: "Fund Management", joined: "2025-11-01" },
+    { name: "Anika Sarkar", school: "BGGHSEC", role: "Social Media and Public Relations", joined: "2025-11-02" },
+
+
+    // ...more members
+  ];
+}
+
+function renderMembers(members) {
+  const list = document.getElementById('active-members-list');
+  members.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'member-row';
+    row.innerHTML = `
+      <span class="member-col name">${m.name}</span>
+      <span class="member-col school">${m.school}</span>
+      <span class="member-col role">${m.role}</span>
+      <span class="member-col joined">${m.joined}</span>
+    `;
+    list.appendChild(row);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const members = await fetchMembers();
+  renderMembers(members);
+});
+</script><div class="stats">
+  <!-- your other stat cards -->
+  <div class="stat">
+    <div class="number" id="global-time">--:--:--</div>
+    <div class="label">UTC Time</div>
+  </div>
+</div>// 
+
+</script>
+
+</body>
+</html>
